@@ -30,6 +30,7 @@ recipe("cottage","Ekstra","Cottage cheese",{cottage:200},"Server eventuelt med f
 recipe("eggs","Ekstra","Egg",{egg:100},"Kok eller stek, registrer eventuelt fett.");
 recipe("bananaSnack","Snacks","Banan (1 stk)",{banana:120},"Juster gram etter størrelse.");
 recipe("proteinSnack","Ekstra","Proteinpulver",{whey:30},"Bland med vann eller melk.");
+recipe("plainGreekYogurt","Ekstra","Gresk yoghurt, naturell",{yog:200},"Velg en proteinrik naturell yoghurt. Server gjerne med frukt eller bær. Juster mengde og sjekk næringsverdiene på pakningen.");
 recipe("leanChicken","Ekstra","Kyllingfilet (naturell)",{chick:200},"Vei kyllingen rå og gjennomstek. Legg til eventuelt stekefett og tilbehør i matplanen.");
 recipe("waterShake","Ekstra","Proteinshake med vann",{whey:30},"Bland proteinpulver med vann. Juster mengden etter produktet.");
 recipe("leanBeef","Ekstra","Karbonadedeig (naturell)",{beef:150},"Vei kjøttet rått og gjennomstek. Registrer eventuelt stekefett og tilbehør separat.");
@@ -141,7 +142,7 @@ function archivedPicker(actual=false){let a=catalog().filter(m=>S.archived[m.id]
 function useArchived(i,actual){let m=catalog()[i];if(!m||!S.archived[m.id]||S.deleted[m.id])return;if(pieceSpec(m.id))return pieceDialog(m.id,actual);if(actual)addActual(m.name,m.custom?[...m.custom]:values(m));else{get().meals.push(fresh(m));markEdit()}M.close();render()}
 
 S.favorites=S.favorites||Object.fromEntries(['oats','rice','sweet','beefsweet','kiwi','bananaSnack','ricecakes','choc'].map(id=>[id,true]));
-const proteinChoices=['leanChicken','waterShake','leanBeef','leanTuna','skyr'];
+const proteinChoices=['leanChicken','waterShake','leanBeef','leanTuna','skyr','cottage','plainGreekYogurt'];
 let pickerTab='top',pickerSearch='',pickerCategory='all';
 function usageCounts(){const out={};for(const d of Object.values(S.days))for(const m of d.meals||[]){let id=catalogId(m);if(id)out[id]=(out[id]||0)+1}return out}
 function rankedRecipes(){let counts=usageCounts();return visibleRecipes().slice().sort((a,b)=>Number(!!S.favorites[b.id])-Number(!!S.favorites[a.id])||(counts[b.id]||0)-(counts[a.id]||0)||a.name.localeCompare(b.name,'nb'))}
